@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P,Q,R\\in M_2(\\mathbb C)$ be density matrices, with $R$ positive definite.",
+      "id": "qubit-domain",
+      "lean_fragment": "∀ (P Q R : RajaeiQubitMatrix)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one. The states $P$ and $Q$ may be singular.",
+      "id": "density-and-reference",
+      "lean_fragment": "P.PosSemidef → Q.PosSemidef → Matrix.trace P = 1 → Matrix.trace Q = 1 →\n    R.PosDef → Matrix.trace R = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Phi\\colon M_2(\\mathbb C)\\to M_2(\\mathbb C)$ be a completely positive trace-preserving linear map such that $\\Phi(R)$ is positive definite.",
+      "id": "channel-and-output-reference",
+      "lean_fragment": "    (map : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n      (CStarMatrix (Fin 2) (Fin 2) ℂ)),\n    (∀ M : CStarMatrix (Fin 2) (Fin 2) ℂ, Matrix.trace (map M) = Matrix.trace M) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The powers $1/2$ denote the positive semidefinite matrix square roots. Define\n$$\nF_R(P,Q)=\\operatorname{Tr}\\left(\n  \\bigl(R^{1/2}PR^{1/2}\\bigr)^{1/2} R^{-1}\n  \\bigl(R^{1/2}QR^{1/2}\\bigr)^{1/2}\n\\right),\n$$",
+      "id": "ordered-fidelity",
+      "lean_fragment": "noncomputable def rajaeiQubitFidelity (R P Q : RajaeiQubitMatrix) : ℂ :=\n  Matrix.trace (CFC.sqrt (CFC.sqrt R * P * CFC.sqrt R) * R⁻¹ *\n    CFC.sqrt (CFC.sqrt R * Q * CFC.sqrt R))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nB_R(P,Q)=\\operatorname{Re}\\operatorname{Tr}(P+Q)-2\\operatorname{Re}F_R(P,Q).\n$$",
+      "id": "squared-distance",
+      "lean_fragment": "noncomputable def rajaeiQubitBures (R P Q : RajaeiQubitMatrix) : ℝ :=\n  (Matrix.trace (P + Q)).re - 2 * (rajaeiQubitFidelity R P Q).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following data processing inequality for the squared generalized Bures–Wasserstein distance hold for every such $P,Q,R,\\Phi$?\n$$\nB_{\\Phi(R)}\\bigl(\\Phi(P),\\Phi(Q)\\bigr)\\le B_R(P,Q)\n$$",
+      "id": "unrestricted-data-processing",
+      "lean_fragment": "    R.PosDef → Matrix.trace R = 1 → (rajaeiQubitAction map R).PosDef →\n    rajaeiQubitBures (rajaeiQubitAction map R) (rajaeiQubitAction map P)\n      (rajaeiQubitAction map Q) ≤ rajaeiQubitBures R P Q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the entire universal qubit inequality with positive definite input and output references and permits rank-deficient compared density matrices. The cited fixed TrureTuring theorem supplies a disproof of the unrestricted assertion.",
+      "credit": "Afham and Ferrie introduced the generalized fidelity and distance and posed the data-processing question. Reza Rajaei establishes failure in dimensions at least three and two sufficient conditions for qubits in his September 2026 preprint. TrureTuring records the subsequent unrestricted qubit refutation.",
+      "motivation": "Quantum data processing asks whether distinguishability can increase when the same physical channel acts on both states and their reference state. Rajaei explicitly leaves the unrestricted dimension-two case of this generalized distance open.",
+      "statement": "Let $P,Q,R\\in M_2(\\mathbb C)$ be density matrices, with $R$ positive definite. Let $\\Phi\\colon M_2(\\mathbb C)\\to M_2(\\mathbb C)$ be a completely positive trace-preserving linear map such that $\\Phi(R)$ is positive definite. Does the following data processing inequality for the squared generalized Bures–Wasserstein distance hold for every such $P,Q,R,\\Phi$?\n$$\nB_{\\Phi(R)}\\bigl(\\Phi(P),\\Phi(Q)\\bigr)\\le B_R(P,Q)\n$$",
+      "title": "Generalized Bures–Wasserstein data processing for qubits (Rajaei)"
+    },
+    "zh": {
+      "contribution": "冻结命题完整刻画量子比特的全称不等式，要求输入及输出参考态正定，并允许待比较的密度态秩亏。固定的 TrureTuring 声明提供了该全称命题的否证。",
+      "credit": "Afham 和 Ferrie 引入广义保真度与距离并提出数据处理问题。Reza Rajaei 在 2026 年 9 月的预印本中否证维数至少为三的情形，并证明二维情形的两个充分条件。TrureTuring 登记了后续对无额外限制的二维命题的否证。",
+      "motivation": "量子数据处理关注同一物理信道作用在两个待比较态及参考态上后，可区分程度是否会增大。Rajaei 的预印本明确保留了二维情形中没有附加限制的广义距离问题。",
+      "statement": "设 $P,Q,R\\in M_2(\\mathbb C)$ 为密度矩阵，且 $R$ 正定。设 $\\Phi\\colon M_2(\\mathbb C)\\to M_2(\\mathbb C)$ 为完全正保迹线性映射，且 $\\Phi(R)$ 正定。问下列平方广义 Bures–Wasserstein 距离的数据处理不等式对所有满足这些条件的 $P,Q,R,\\Phi$ 是否成立。\n$$\nB_{\\Phi(R)}\\bigl(\\Phi(P),\\Phi(Q)\\bigr)\\le B_R(P,Q)\n$$",
+      "title": "量子比特的广义 Bures–Wasserstein 数据处理不等式（Rajaei）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072620-15B2-RajaeiQubitGeneralizedFidelityDPI",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient P and Q, equal states, and equality in the data processing comparison are all in scope. Non-invertible references are outside the domain of the source definition.",
+    "correspondence": {
+      "conclusion": "The inequality compares the squared distance at the output triple with the squared distance at the input triple, in the less-than-or-equal direction for the output.",
+      "correspondence": "The two decoded translations and frozen README encode the same domain, definitions, and ordering as the frozen Target.lean. The positive universal proposition can be refuted by the fixed upstream theorem.",
+      "definitions": "The Introduction defines the ordered PSD sandwich roots and inverse reference inside the complex trace, then the squared generalized distance. The Lean definitions reproduce those expressions and take the real part of the real-valued PSD trace term.",
+      "hypotheses": "The target quantifies over two by two complex density matrices and a completely positive map with preservation of every matrix trace. It requires positive definite R and channel(R), as the definition requires inverses of both.",
+      "reviewer": "site-review-VRXQZ0DjECvgkNH_F_R_QdME7FtuW--g46VdLRehVlM",
+      "scope": "The residual qubit question retains its open-question registration as of 2026-09-09. The original paper gives Theorem 1 on Uhlmann reduction, Theorem 2 on dimensions at least three and Corollaries 5 and 6 for restricted qubit inputs.",
+      "source_statement": "Rajaei v1 p. 1 abstract expressly leaves the full qubit DPI unresolved, and p. 8 Corollaries 5 and 6 state its inequality with additional sufficient conditions. The frozen manuscript records the residual universal proposition."
+    },
+    "dependencies": "The frozen target imports Mathlib and explicitly defines matrix fidelity, squared distance, and the transported action. The later solution references a fixed upstream theorem. Formal validation is assigned to the service and topic CI.",
+    "domains": "All three states are two by two complex density matrices. The completely positive trace-preserving linear channel maps the same matrix algebra into itself. Positive definiteness applies to the two reference matrices.",
+    "nonvacuity": "Half of the two by two identity is an admissible reference and comparison state for the identity channel. Rank-one projectors also satisfy the hypotheses for compared states.",
+    "preparer": "site-publication-f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
+    "reviewer": "site-review-VRXQZ0DjECvgkNH_F_R_QdME7FtuW--g46VdLRehVlM",
+    "source_sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d",
+    "target_digest": "bc866a6fea6db4303d4a80f797a6c6a9c328344bde80b9badd3b54d7910852dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Reza Rajaei"
+    ],
+    "locator": "PDF p. 1, abstract, “In dimension two, although we do not settle the DPI in full generality,” and Introduction for the definitions. The qubit channel inequality is written explicitly in Corollaries 5 and 6, pp. 8–9.",
+    "path": "README.md",
+    "prior_credit": "Rajaei identifies the unrestricted qubit case as unresolved in the abstract of v1, following the first open problem of Afham and Ferrie [AF25] about generalized Bures–Wasserstein data processing. Rajaei's Theorem 2 disproves the inequality in dimensions at least three, and Corollaries 5 and 6 give sufficient conditions for the inequality in dimension two. TrureTuring refutes the unrestricted qubit proposition in GeneralizedFidelity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
+    "sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d"
+  },
+  "source_digest": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d",
+  "sources": {
+    "README.md": {
+      "sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.Frobenius\n\nabbrev RajaeiQubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n\nnoncomputable def rajaeiQubitFidelity (R P Q : RajaeiQubitMatrix) : ℂ :=\n  Matrix.trace (CFC.sqrt (CFC.sqrt R * P * CFC.sqrt R) * R⁻¹ *\n    CFC.sqrt (CFC.sqrt R * Q * CFC.sqrt R))\n\nnoncomputable def rajaeiQubitBures (R P Q : RajaeiQubitMatrix) : ℝ :=\n  (Matrix.trace (P + Q)).re - 2 * (rajaeiQubitFidelity R P Q).re\n\nopen scoped CStarAlgebra\n\nnoncomputable def rajaeiQubitAction\n    (map : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n      (CStarMatrix (Fin 2) (Fin 2) ℂ)) (M : RajaeiQubitMatrix) : RajaeiQubitMatrix :=\n  CStarMatrix.ofMatrix.symm (map (CStarMatrix.ofMatrix M))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P Q R : RajaeiQubitMatrix)\n    (map : CompletelyPositiveMap (CStarMatrix (Fin 2) (Fin 2) ℂ)\n      (CStarMatrix (Fin 2) (Fin 2) ℂ)),\n    (∀ M : CStarMatrix (Fin 2) (Fin 2) ℂ, Matrix.trace (map M) = Matrix.trace M) →\n    P.PosSemidef → Q.PosSemidef → Matrix.trace P = 1 → Matrix.trace Q = 1 →\n    R.PosDef → Matrix.trace R = 1 → (rajaeiQubitAction map R).PosDef →\n    rajaeiQubitBures (rajaeiQubitAction map R) (rajaeiQubitAction map P)\n      (rajaeiQubitAction map Q) ≤ rajaeiQubitBures R P Q\n",
+    "state": "preparing",
+    "target_digest": "bc866a6fea6db4303d4a80f797a6c6a9c328344bde80b9badd3b54d7910852dc"
+  },
+  "target_id": "proposition"
+}
