@@ -24,6 +24,30 @@
           "value": "本题确定当参考态与两个待比较态经过同一个量子比特信道时，平方距离是否可能增大。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient P and Q, equal states, and equality in the data processing comparison are all in scope. Non-invertible references are outside the domain of the source definition.",
+        "correspondence": {
+          "conclusion": "The inequality compares the squared distance at the output triple with the squared distance at the input triple, in the less-than-or-equal direction for the output.",
+          "correspondence": "The two decoded translations and frozen README encode the same domain, definitions, and ordering as the frozen Target.lean. The positive universal proposition can be refuted by the fixed upstream theorem.",
+          "definitions": "The Introduction defines the ordered PSD sandwich roots and inverse reference inside the complex trace, then the squared generalized distance. The Lean definitions reproduce those expressions and take the real part of the real-valued PSD trace term.",
+          "hypotheses": "The target quantifies over two by two complex density matrices and a completely positive map with preservation of every matrix trace. It requires positive definite R and channel(R), as the definition requires inverses of both.",
+          "reviewer": "site-review-VRXQZ0DjECvgkNH_F_R_QdME7FtuW--g46VdLRehVlM",
+          "scope": "The residual qubit question retains its open-question registration as of 2026-09-09. The original paper gives Theorem 1 on Uhlmann reduction, Theorem 2 on dimensions at least three and Corollaries 5 and 6 for restricted qubit inputs.",
+          "source_statement": "Rajaei v1 p. 1 abstract expressly leaves the full qubit DPI unresolved, and p. 8 Corollaries 5 and 6 state its inequality with additional sufficient conditions. The frozen manuscript records the residual universal proposition."
+        },
+        "dependencies": "The frozen target imports Mathlib and explicitly defines matrix fidelity, squared distance, and the transported action. The later solution references a fixed upstream theorem. Formal validation is assigned to the service and topic CI.",
+        "domains": "All three states are two by two complex density matrices. The completely positive trace-preserving linear channel maps the same matrix algebra into itself. Positive definiteness applies to the two reference matrices.",
+        "evidence": {
+          "audit_sha256": "5ffbf4680d63e51b5957855cdacc9bc2afa638631f8c67288ef944450da089da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "956705a797e5f66cea8855b29e8fc17770be9d71686ad0c072d8dd18b03ed548"
+        },
+        "nonvacuity": "Half of the two by two identity is an admissible reference and comparison state for the identity channel. Rank-one projectors also satisfy the hypotheses for compared states.",
+        "preparer": "site-publication-f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
+        "reviewer": "site-review-VRXQZ0DjECvgkNH_F_R_QdME7FtuW--g46VdLRehVlM",
+        "source_sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d",
+        "target_digest": "bc866a6fea6db4303d4a80f797a6c6a9c328344bde80b9badd3b54d7910852dc"
+      },
       "source": {
         "authors": [
           "Reza Rajaei"
@@ -34,7 +58,7 @@
         "revision": "f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
         "sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc866a6fea6db4303d4a80f797a6c6a9c328344bde80b9badd3b54d7910852dc"
     }
   }
