@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension is exactly two. Singular P and Q are permitted by later semidefinite hypotheses, while R is required to be invertible.",
+      "clause": "qubit-domain",
+      "conclusion": "The conclusion is the inequality for the triple and the channel in this dimension, as in the p. 1 abstract and p. 8 corollaries.",
+      "definitions": "RajaeiQubitMatrix abbreviates Matrix (Fin 2) (Fin 2) ℂ, the ordinary two by two complex matrices of the qubit case.",
+      "dependencies": "The frozen file introduces its own matrix abbreviation and uses Mathlib finite matrices over ℂ, with no extra mathematical premise.",
+      "hypotheses": "Density constraints are enforced in the following implication premises, and the reference R has its own positive definiteness premise.",
+      "nonvacuity": "The three matrices may each be one half of the identity matrix, which has trace one and is positive definite in dimension two.",
+      "quantifiers": "Every triple of matrices is universally quantified, with dimension fixed to two and scalar field fixed to the complex numbers.",
+      "scope_and_credit": "Rajaei v1 identifies the unrestricted qubit question on p. 1. The n ≥ 3 negative result is separately Theorem 2 on pp. 6–8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one input density states are included, even when their determinants vanish. Zero matrices are excluded by the unit trace conditions.",
+      "clause": "density-and-reference",
+      "conclusion": "The input matrices are exactly density states with a positive definite reference, the setting of the qubit DPI in the source.",
+      "definitions": "PosSemidef and PosDef mean the complex Hermitian positive semidefinite and positive definite matrix predicates, and Matrix.trace is the ordinary trace.",
+      "dependencies": "Mathlib matrix positivity and trace provide the predicates directly. They are hypotheses of the proposition rather than assumptions that the DPI holds.",
+      "hypotheses": "Both P and Q have PSD and unit trace hypotheses. R has positive definiteness, which entails PSD, and a separate unit trace hypothesis.",
+      "nonvacuity": "A rank-one projector can serve as P or Q while the maximally mixed state serves as R, so singular input cases are genuinely admitted.",
+      "quantifiers": "These restrictions apply to each universally quantified P, Q and R in the target implication for every admissible channel.",
+      "scope_and_credit": "The Introduction on p. 1 explicitly permits rank-deficient P and Q and requires positive definite R. The qubit density restriction follows the qubit section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Channels that make the reference singular fall outside the formula domain. Output P and Q may still be singular and are positive semidefinite by complete positivity.",
+      "clause": "channel-and-output-reference",
+      "conclusion": "The output fidelity and squared distance apply the single channel to all three inputs, with positive definite transported reference.",
+      "definitions": "A bundled completely positive map supplies linearity and complete positivity. The fixed CStarMatrix equivalence transports application into ordinary matrix notation.",
+      "dependencies": "Mathlib supplies CompletelyPositiveMap and CStarMatrix.ofMatrix. No assumption of unitality or restriction to a special channel family occurs.",
+      "hypotheses": "The map is trace preserving for all matrices, and the later premise (rajaeiQubitAction map R).PosDef ensures the output reference is positive definite.",
+      "nonvacuity": "The identity channel with R equal to half the identity satisfies trace preservation and preserves the reference positive definiteness.",
+      "quantifiers": "The same map is universally quantified for all input triples. Trace preservation is quantified over every matrix in its full domain.",
+      "scope_and_credit": "Corollaries 5 and 6 of Rajaei v1 describe channels from qubit states to qubit states. Positive definiteness is inherited from the p. 1 fidelity definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square roots exist for singular semidefinite sandwiches. Inverting a singular reference is excluded at both input and output.",
+      "clause": "ordered-fidelity",
+      "conclusion": "The complex-valued fidelity is the ordered trace in the Introduction, with its real part subsequently used in the squared distance.",
+      "definitions": "The complex trace contains the product of the positive square root of the P sandwich, the matrix inverse of R, and the positive square root of the Q sandwich in precisely that order.",
+      "dependencies": "CFC.sqrt denotes the positive square root on the positive semidefinite matrices under the matrix order. Matrix trace and inverse are Mathlib operations.",
+      "hypotheses": "The R references are positive definite, and the P and Q inputs are positive semidefinite. Hence each sandwich is positive semidefinite and each reference inverse exists.",
+      "nonvacuity": "For P=Q=R equal to the normalized identity the sandwiches are positive definite and the ordered trace is defined, giving fidelity one.",
+      "quantifiers": "This definition is applied to each triple in the universal target, first at R and then at the reference transported by the same channel.",
+      "scope_and_credit": "The formula is precisely the generalized fidelity introduced on p. 1 of Rajaei v1 with attribution to Afham and Ferrie [AF25].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure input or output states remain within the formula domain. Equal input states are also allowed, with no strict positivity premise on the distance.",
+      "clause": "squared-distance",
+      "conclusion": "The quantity is the squared generalized Bures–Wasserstein distance from p. 1. The real-part notation on the first trace preserves its value on PSD matrices.",
+      "definitions": "The expression takes the real part of the trace of the sum and subtracts twice the real part of the complex ordered fidelity.",
+      "dependencies": "Mathlib complex real-part and trace operators occur with the preceding ordered-fidelity definition, and there is no additional metric axiom.",
+      "hypotheses": "The PSD density states have real unit traces, and complete positivity and trace preservation give this property to the output states.",
+      "nonvacuity": "At the normalized identity triple, the trace term is two and the fidelity is one, so the squared quantity is well-defined and equals zero.",
+      "quantifiers": "The real distance expression is evaluated at each input and output triple in the single universally quantified inequality.",
+      "scope_and_credit": "Rajaei attributes the squared-distance definition and the distance property of its square root to Afham and Ferrie [AF25, Theorem 3.5].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality case is included, and P and Q may be singular. No extra hypotheses of Corollaries 5 or 6 restrict the universal assertion.",
+      "clause": "unrestricted-data-processing",
+      "conclusion": "The target asserts output B ≤ input B, identical to the input B ≥ output B displayed in the source qubit corollaries. The source question leaves the universal direction undecided.",
+      "definitions": "The left-hand side uses the squared distance with Φ(R) as reference and Φ(P), Φ(Q) as compared states, through rajaeiQubitAction.",
+      "dependencies": "The target depends only on the matrix and channel definitions from Mathlib and the stated hypotheses, allowing a proof or a refutation of the same proposition.",
+      "hypotheses": "Both reference states are positive definite. The preceding trace-preservation and input-state constraints apply to every instance of the conclusion.",
+      "nonvacuity": "The identity channel and normalized identity density states give an admissible equality case, and the universal proposition includes other admissible channels too.",
+      "quantifiers": "The yes-or-no question fixes the universal proposition over all density triples and all same-dimension CPTP maps satisfying the reference domain conditions.",
+      "scope_and_credit": "Rajaei v1 p. 1 explicitly leaves this unrestricted case unresolved. Corollaries 5–6 prove restricted versions. The recorded TrureTuring result is a later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "956705a797e5f66cea8855b29e8fc17770be9d71686ad0c072d8dd18b03ed548",
+  "repository": "lean4human/L4H-20261210-072620-15B2-RajaeiQubitGeneralizedFidelityDPI",
+  "reviewer_operation": "site-review-VRXQZ0DjECvgkNH_F_R_QdME7FtuW--g46VdLRehVlM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked the p. 1 Introduction formulas and explicit unresolved qubit statement, the qubit density setting on p. 3, and the p. 8 inequality and its restricted cases. The six anchored clauses cover the dimension, universal state and channel domains, trace and positivity premises, both matrix-root and distance definitions, and the transported-reference output ≤ input comparison. Theorem 1 addresses Uhlmann reduction and Theorem 2 treats higher dimensions. Corollaries 5 and 6 settle restricted qubit cases and supply the inequality wording. The source records the general qubit question as open in v1, with earlier Afham–Ferrie credit and a separate later fixed formal refutation. All displayed formula meanings and both translations match the frozen target.",
+  "source_digest": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d",
+  "target_id": "proposition"
+}
