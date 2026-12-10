@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072620-15B2-RajaeiQubitGeneralizedFidelityDPI",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P,Q,R\\in M_2(\\mathbb C)$ be density matrices, with $R$ positive definite. Let $\\Phi\\colon M_2(\\mathbb C)\\to M_2(\\mathbb C)$ be a completely positive trace-preserving linear map such that $\\Phi(R)$ is positive definite. Does the following data processing inequality for the squared generalized Bures–Wasserstein distance hold for every such $P,Q,R,\\Phi$?\n$$\nB_{\\Phi(R)}\\bigl(\\Phi(P),\\Phi(Q)\\bigr)\\le B_R(P,Q)\n$$",
+          "title": "Generalized Bures–Wasserstein data processing for qubits (Rajaei)",
+          "value": "The question determines whether the squared distance can increase under a qubit channel when the reference state is transported by the same channel."
+        },
+        "zh": {
+          "statement": "设 $P,Q,R\\in M_2(\\mathbb C)$ 为密度矩阵，且 $R$ 正定。设 $\\Phi\\colon M_2(\\mathbb C)\\to M_2(\\mathbb C)$ 为完全正保迹线性映射，且 $\\Phi(R)$ 正定。问下列平方广义 Bures–Wasserstein 距离的数据处理不等式对所有满足这些条件的 $P,Q,R,\\Phi$ 是否成立。\n$$\nB_{\\Phi(R)}\\bigl(\\Phi(P),\\Phi(Q)\\bigr)\\le B_R(P,Q)\n$$",
+          "title": "量子比特的广义 Bures–Wasserstein 数据处理不等式（Rajaei）",
+          "value": "本题确定当参考态与两个待比较态经过同一个量子比特信道时，平方距离是否可能增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Reza Rajaei"
+        ],
+        "locator": "PDF p. 1, abstract, “In dimension two, although we do not settle the DPI in full generality,” and Introduction for the definitions. The qubit channel inequality is written explicitly in Corollaries 5 and 6, pp. 8–9.",
+        "path": "README.md",
+        "prior_credit": "Rajaei identifies the unrestricted qubit case as unresolved in the abstract of v1, following the first open problem of Afham and Ferrie [AF25] about generalized Bures–Wasserstein data processing. Rajaei's Theorem 2 disproves the inequality in dimensions at least three, and Corollaries 5 and 6 give sufficient conditions for the inequality in dimension two. TrureTuring refutes the unrestricted qubit proposition in GeneralizedFidelity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "f7c98733f8b0c7a00cfb132e6e7e928c16ffd4a1",
+        "sha256": "c751d6bfdb66ae54075b7b51a68b87eeef4ca7c4c0e7521f18a3e0ca47b8e67d"
+      },
+      "state": "preparing",
+      "target_digest": "bc866a6fea6db4303d4a80f797a6c6a9c328344bde80b9badd3b54d7910852dc"
+    }
+  }
 }
